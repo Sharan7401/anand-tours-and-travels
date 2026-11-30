@@ -15,6 +15,7 @@ import Navbar from "@/components/Navbar";
 import HeroBooking from "@/components/HeroBooking";
 import DestinationShowcase from "@/components/DestinationShowcase";
 import GsapHomepageAnimator from "@/components/GsapHomepageAnimator";
+import GalleryAlbums from "@/components/GalleryAlbums";
 import {
   ServicesAccordion,
   TestimonialsSection,
@@ -42,14 +43,6 @@ const WHY_CARDS = [
     title: "Handpicked stays and experiences",
     desc: "Rooted in Heritage Town, Pondicherry — we pair smooth highway transfers with vetted hotels across Goa & Kerala.",
   },
-];
-
-const GALLERY_IMAGES = [
-  { src: "/images/hero-travel.jpg", alt: "South India Highway Coach" },
-  { src: "/images/pondicherry-promenade.jpg", alt: "Pondicherry French Quarter" },
-  { src: "/images/kerala-munnar.jpg", alt: "Munnar Tea Hills", featured: true },
-  { src: "/images/fleet-innova.jpg", alt: "Executive Cab Fleet" },
-  { src: "/images/pondicherry-promenade.jpg", alt: "Coastal Sunrise" },
 ];
 
 export default function HomePage() {
@@ -367,49 +360,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Moments that make the journey feel personal (Screenshot Section 8) */}
-        <section className="py-16 sm:py-20 bg-[#eef1f6] overflow-hidden">
-          <div className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
-            <div className="text-center max-w-md mx-auto mb-12">
-              <span className="inline-block rounded-full bg-white px-3.5 py-1 text-[11px] font-medium text-slate-600 shadow-xs border border-slate-200/70 mb-3">
-                Our Gallery
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#0b1528]">
-                Moments that make the journey feel personal.
-              </h2>
-            </div>
-
-            <div className="gallery-strip flex items-center justify-center gap-3 sm:gap-4">
-              {GALLERY_IMAGES.map((img, i) => {
-                const isCenter = i === 2;
-                const isMid = i === 1 || i === 3;
-                return (
-                  <div
-                    key={i}
-                    className={`gallery-card relative overflow-hidden rounded-2xl transition ${
-                      isCenter
-                        ? "h-56 sm:h-64 w-52 sm:w-60 shrink-0 ring-4 ring-white shadow-2xl z-10"
-                        : isMid
-                        ? "h-44 sm:h-52 w-32 sm:w-44 shrink-0 opacity-90"
-                        : "hidden sm:block h-36 w-28 shrink-0 opacity-75"
-                    }`}
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="h-full w-full object-cover"
-                    />
-                    {isCenter && (
-                      <div className="absolute inset-x-3 bottom-3 rounded-full bg-white/95 py-1.5 px-3 text-center text-[10px] font-semibold text-[#0b1528] shadow">
-                        Pondicherry • Kerala • Goa
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* 8. Moments that make the journey feel personal (Bigger Scrollable Albums) */}
+        <GalleryAlbums />
 
         {/* 9. Testimonials (Screenshot Section 9) */}
         <TestimonialsSection />
