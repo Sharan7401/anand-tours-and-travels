@@ -129,15 +129,12 @@ export default function TransportBookingPage({
       {/* Top White Header (Image 2 style) */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-3.5">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center">
             <img
               src="/images/old-site/logo.png"
-              alt="Anand Tours and Travels Logo"
-              className="h-9 w-auto object-contain"
+              alt="Anand Tours and Travels"
+              className="h-9 sm:h-10 w-auto object-contain"
             />
-            <span className="font-display text-base font-bold text-[#0b1528]">
-              Anand Travels
-            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
@@ -182,7 +179,7 @@ export default function TransportBookingPage({
             </a>
             <a
               href="#booking-form"
-              className="rounded-lg bg-[#facc15] px-4 py-2 text-xs font-bold text-[#061326] shadow-xs hover:bg-yellow-300 transition"
+              className="bg-anand-gradient rounded-full px-5 py-2 text-xs font-bold text-white shadow-md transition"
             >
               {ctaButtonLabel}
             </a>
@@ -205,7 +202,7 @@ export default function TransportBookingPage({
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-xl">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#facc15]">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#ff7a1a]">
               {eyebrow}
             </p>
             <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight">
@@ -311,7 +308,7 @@ export default function TransportBookingPage({
 
               <button
                 type="submit"
-                className="h-[52px] w-full rounded-xl bg-[#facc15] px-4 text-xs font-bold text-[#061326] shadow-md hover:bg-yellow-300 transition cursor-pointer"
+                className="bg-anand-gradient h-[52px] w-full rounded-xl px-4 text-xs font-bold text-white shadow-md transition cursor-pointer"
               >
                 {ctaButtonLabel}
               </button>
@@ -499,7 +496,7 @@ export default function TransportBookingPage({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-[#061326] py-2.5 text-xs font-semibold text-white hover:bg-[#1a4fff] transition"
+                  className="bg-anand-gradient mt-4 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-white shadow-sm transition"
                 >
                   Book Now <ArrowRight className="h-3.5 w-3.5" />
                 </a>
@@ -513,7 +510,7 @@ export default function TransportBookingPage({
       <section className="bg-[#061326] py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#facc15]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ff7a1a]">
               Start Your Journey Today
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold">
@@ -525,7 +522,7 @@ export default function TransportBookingPage({
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="#booking-form"
-                className="rounded-full bg-[#facc15] px-6 py-2.5 text-xs font-bold text-[#061326] hover:bg-yellow-300 transition"
+                className="bg-anand-gradient rounded-full px-6 py-2.5 text-xs font-bold text-white shadow-lg transition"
               >
                 Book Now →
               </a>
@@ -540,19 +537,19 @@ export default function TransportBookingPage({
 
           <div className="grid grid-cols-3 gap-6 sm:gap-10 text-center">
             <div>
-              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#facc15]">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#ff7a1a]">
                 15K+
               </p>
               <p className="text-[11px] text-white/70 mt-1">Happy Travelers</p>
             </div>
             <div>
-              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#facc15]">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#ff7a1a]">
                 25+
               </p>
               <p className="text-[11px] text-white/70 mt-1">Vehicles</p>
             </div>
             <div>
-              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#facc15]">
+              <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#ff7a1a]">
                 50+
               </p>
               <p className="text-[11px] text-white/70 mt-1">Destinations</p>

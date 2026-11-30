@@ -55,10 +55,10 @@ export function ServicesAccordion() {
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2.5 rounded-full bg-[#1a4fff] pl-4 pr-1.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#061326]"
+                          className="bg-anand-gradient inline-flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-xs font-semibold text-white transition shadow-md"
                         >
                           <span>{service.cta}</span>
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#1a4fff]">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff4d00]">
                             <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                         </a>

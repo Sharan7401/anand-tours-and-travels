@@ -14,3 +14,11 @@ body {
 .font-display {
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
+
+.bg-anand-gradient {
+  background: linear-gradient(135deg, #f5820d 0%, #ff4d00 55%, #ff1e00 100%);
+}
+
+.bg-anand-gradient:hover {
+  background: linear-gradient(135deg, #e57200 0%, #e64400 55%, #e61900 100%);
+}

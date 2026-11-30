@@ -19,17 +19,13 @@ export default function Navbar() {
   return (
     <header className="absolute top-5 left-0 right-0 z-50 px-4 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        {/* Left Brand Logo + Wordmark */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-tight text-white drop-shadow-sm"
-        >
+        {/* Left Brand Logo Only */}
+        <Link href="/" className="flex items-center">
           <img
             src="/images/old-site/logo.png"
-            alt="Anand Travels Logo"
-            className="h-8 w-auto rounded-md bg-white/90 p-0.5 object-contain"
+            alt="Anand Tours and Travels"
+            className="h-9 sm:h-10 w-auto rounded-lg bg-white/95 px-2 py-1 shadow-md object-contain"
           />
-          <span>{CONTACT.shortName}</span>
         </Link>
 
         {/* Center Frosted Glass Pill Nav */}
@@ -53,10 +49,10 @@ export default function Navbar() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 rounded-full bg-white pl-4 pr-1.5 py-1.5 text-xs font-semibold text-[#0b1528] shadow-lg transition hover:bg-[#eef4ff]"
+            className="bg-anand-gradient flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-xs font-semibold text-white shadow-lg transition"
           >
             <span>Book a Trip</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1a4fff] text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff4d00]">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </a>

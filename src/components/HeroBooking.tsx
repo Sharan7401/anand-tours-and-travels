@@ -36,10 +36,10 @@ export default function HeroBooking() {
             </h1>
             <a
               href="#destinations"
-              className="mt-6 inline-flex items-center gap-3 rounded-full bg-white pl-5 pr-2 py-2 text-xs font-semibold text-[#0b1528] shadow-xl transition hover:bg-[#eef4ff]"
+              className="bg-anand-gradient mt-6 inline-flex items-center gap-3 rounded-full pl-5 pr-2 py-2 text-xs font-semibold text-white shadow-xl transition"
             >
               <span>Explore Destination</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1a4fff] text-white">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff4d00]">
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </a>
@@ -69,8 +69,8 @@ export default function HeroBooking() {
                 alt="Pondicherry Promenade"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/15 flex items-center justify-center">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1a4fff] shadow-md transition group-hover:scale-110">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061326]/50 via-transparent to-transparent flex items-center justify-center">
+                <span className="bg-anand-gradient flex h-9 w-9 items-center justify-center rounded-full text-white shadow-md transition group-hover:scale-110">
                   <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
                 </span>
               </div>
