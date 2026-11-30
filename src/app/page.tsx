@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -201,13 +202,9 @@ export default function HomePage() {
             {/* 2x2 Dark Glassmorphic Package Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {PACKAGES.map((pkg) => (
-                <a
+                <Link
                   key={pkg.code}
-                  href={getWhatsAppUrl(
-                    `Hi Anand Tours & Travels, I'm interested in "${pkg.title}" (${pkg.code}).`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/packages/${pkg.slug}`}
                   className="package-card group rounded-2xl bg-[#0c1d38] p-3.5 border border-white/10 flex flex-col sm:flex-row gap-4 items-stretch transition hover:border-[#1a4fff]/60"
                 >
                   <div className="h-44 sm:h-auto sm:w-44 shrink-0 overflow-hidden rounded-xl">
@@ -238,7 +235,7 @@ export default function HomePage() {
                       <span className="text-white/55">{pkg.duration}</span>
                     </div>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
 

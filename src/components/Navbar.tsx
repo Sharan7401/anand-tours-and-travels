@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { CONTACT, getWhatsAppUrl } from "@/data/anandData";
+import BookingModal from "@/components/BookingModal";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -15,8 +15,10 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   return (
+    <>
     <header className="absolute top-5 left-0 right-0 z-50 px-4 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         {/* Left Brand Logo Only */}
@@ -41,21 +43,18 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right White Pill CTA with Blue Circle Arrow */}
+        {/* Right Orange Gradient Pill CTA */}
         <div className="flex items-center gap-2">
-          <a
-            href={getWhatsAppUrl(
-              "Hi Anand Tours & Travels, I would like to book a cab / bus / tour package."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-anand-gradient flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-xs font-semibold text-white shadow-lg transition"
+          <button
+            type="button"
+            onClick={() => setBookingOpen(true)}
+            className="bg-anand-gradient flex items-center gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 text-xs font-semibold text-white shadow-lg transition cursor-pointer"
           >
             <span>Book a Trip</span>
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#ff4d00]">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
-          </a>
+          </button>
 
           <button
             type="button"
@@ -86,5 +85,7 @@ export default function Navbar() {
         </div>
       )}
     </header>
+    <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+    </>
   );
 }

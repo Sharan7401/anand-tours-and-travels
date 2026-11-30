@@ -198,6 +198,7 @@ export const POPULAR_ROUTES: PopularRoute[] = [
 ];
 
 export interface TourPackage {
+  slug: string;
   code: string;
   title: string;
   duration: string;
@@ -206,48 +207,235 @@ export interface TourPackage {
   price: string;
   highlights: string;
   image: string;
+  activities: string[];
+  overview: string[];
+  days: { day: string; title: string; detail: string }[];
+  includes: string[];
+  excludes: string[];
 }
 
 export const PACKAGES: TourPackage[] = [
   {
+    slug: "goa-tour",
     code: "#WT-CODE 704",
     title: "5 Days Goa Tour Package",
     duration: "5 Days / 4 Nights",
     route: "Pondicherry → Goa",
     originalPrice: "₹30,000",
     price: "₹25,000",
-    highlights: "Beach stays, North & South Goa sightseeing, and comfortable AC transfers.",
+    highlights:
+      "Beach stays, North & South Goa sightseeing, boating, waterfalls, and AC transfers.",
     image: "/images/pondicherry-promenade.jpg",
+    activities: ["Boating", "Sightseeing", "Waterfalls", "Fun Activities", "Trekking"],
+    overview: [
+      "Goa is India's premier coastal getaway, blending Portuguese heritage, vibrant beach culture, and lush Western Ghats landscapes across Mormugao, Salcete, Tiswadi, and Bardez.",
+      "From North Goa's lively beaches and forts to South Goa's serene shores and Dudhsagar waterfall trails, every transfer and stay is handled end-to-end from Pondicherry.",
+    ],
+    days: [
+      {
+        day: "Day 1",
+        title: "Departure from Pondicherry & Arrival in Goa",
+        detail:
+          "Comfortable overnight/morning departure in an AC cab or tourist coach. Check into your handpicked Goa hotel and unwind with an evening beach walk.",
+      },
+      {
+        day: "Day 2",
+        title: "North Goa Beaches & Heritage Forts",
+        detail:
+          "Explore Fort Aguada, Calangute, Baga, Anjuna, and Vagator beaches with optional water sports and sunset views.",
+      },
+      {
+        day: "Day 3",
+        title: "Old Goa Churches, Mandovi Boating & Panaji",
+        detail:
+          "Visit Basilica of Bom Jesus, Se Cathedral, Miramar Beach, and enjoy an evening Mandovi River sunset cruise.",
+      },
+      {
+        day: "Day 4",
+        title: "South Goa Serenity & Spice / Waterfall Trail",
+        detail:
+          "Tour Colva Beach, Mangueshi Temple, and lush Western Ghats spice plantations or waterfall excursions.",
+      },
+      {
+        day: "Day 5",
+        title: "Shopping & Return Journey to Pondicherry",
+        detail:
+          "Morning leisure and local market shopping before your comfortable return journey back to Pondicherry.",
+      },
+    ],
+    includes: [
+      "Private AC Cab / Tourist Bus transfers",
+      "4 Nights accommodation in vetted hotels",
+      "Daily breakfast",
+      "North & South Goa sightseeing",
+    ],
+    excludes: [
+      "Toll, parking & state permit fees",
+      "Entry tickets & water sports activities",
+      "Lunch, dinner & personal expenses",
+    ],
   },
   {
+    slug: "kerala-package",
     code: "#WT-CODE 700",
     title: "5 Days Kerala Package — Munnar, Thekkady & Alleppey",
     duration: "5 Days / 4 Nights",
     route: "Pondicherry → Kerala",
     originalPrice: "₹32,000",
     price: "₹29,000",
-    highlights: "Tea gardens, wildlife sanctuary, and serene Alleppey backwater stay.",
+    highlights:
+      "Munnar tea gardens, Thekkady wildlife sanctuary, and Alleppey backwater houseboat stay.",
     image: "/images/kerala-munnar.jpg",
+    activities: ["Boating", "Sightseeing", "Waterfalls", "Trekking", "Fun Activities"],
+    overview: [
+      "Escape to the Western Ghats in Munnar — surrounded by rolling emerald tea estates, misty peaks, and cascading waterfalls.",
+      "Continue to Thekkady near Periyar National Park for wildlife and spice-garden trails, then glide along Alleppey's iconic palm-fringed backwaters.",
+    ],
+    days: [
+      {
+        day: "Day 1",
+        title: "Pondicherry to Munnar Hill Station",
+        detail:
+          "Scenic drive into the Western Ghats passing Cheeyappara and Valara waterfalls. Check into your Munnar resort.",
+      },
+      {
+        day: "Day 2",
+        title: "Munnar Tea Estates, Mattupetty & Echo Point",
+        detail:
+          "Full-day sightseeing covering Eravikulam National Park, Tea Museum, Mattupetty Dam, Kundala Lake, and Echo Point.",
+      },
+      {
+        day: "Day 3",
+        title: "Munnar to Thekkady (Periyar Wildlife & Spice Trail)",
+        detail:
+          "Drive through cardamom hills to Thekkady. Enjoy Periyar Lake boating, spice plantation walk, and optional Kathakali show.",
+      },
+      {
+        day: "Day 4",
+        title: "Thekkady to Alleppey Backwaters",
+        detail:
+          "Arrive in Alleppey for a classic backwater cruise through serene canals, paddy fields, and coconut groves.",
+      },
+      {
+        day: "Day 5",
+        title: "Alleppey Morning & Return to Pondicherry",
+        detail:
+          "Relaxed breakfast overlooking the backwaters before your smooth AC drive back to Pondicherry.",
+      },
+    ],
+    includes: [
+      "Private AC Innova / Sedan / Tempo Traveller",
+      "4 Nights accommodation (Munnar, Thekkady, Alleppey)",
+      "Daily breakfast",
+      "Complete sightseeing as per itinerary",
+    ],
+    excludes: [
+      "Toll, parking & interstate permit",
+      "Boating & national park entry tickets",
+      "Personal expenses & extra meals",
+    ],
   },
   {
+    slug: "pondicherry-5-destinations",
     code: "#WT-CODE 670",
     title: "5 Best Destinations From Pondicherry",
     duration: "5 Days / 4 Nights",
-    route: "Pondicherry • Mahabalipuram",
+    route: "Pondicherry • Mahabalipuram • Yercaud",
     originalPrice: "₹21,000",
     price: "₹18,000",
-    highlights: "Heritage temples, ECR coastal spots, and complete hotel + cab package.",
+    highlights:
+      "Mahabalipuram Shore Temple, Pulicat Dutch Fort, Vellore Fort, Yercaud Hills & Chennai.",
     image: "/images/pondicherry-promenade.jpg",
+    activities: ["Sightseeing", "Heritage", "Hill Station", "Coastal Drive"],
+    overview: [
+      "Discover the finest weekend and short-haul escapes around Pondicherry — from UNESCO Shore Temple at Mahabalipuram and the 1613 Dutch heritage town of Pulicat to Vellore's 16th-century fort, Yercaud's coffee-scented hills, and Chennai.",
+    ],
+    days: [
+      {
+        day: "Day 1",
+        title: "Mahabalipuram — Shore Temple & ECR Coast",
+        detail:
+          "Drive up the scenic East Coast Road to explore Shore Temple, Pancha Rathas, and Arjuna's Penance.",
+      },
+      {
+        day: "Day 2",
+        title: "Pulicat Lake & Dutch Architecture",
+        detail:
+          "Visit the historic 1613 Dutch settlement, Pulicat Lake bird sanctuary, and tranquil coastal lagoons.",
+      },
+      {
+        day: "Day 3",
+        title: "Vellore — 16th Century Fort & Golden Temple",
+        detail:
+          "Explore the grand granite Vellore Fort, Jalakandeswarar Temple, and Sripuram Golden Temple.",
+      },
+      {
+        day: "Day 4",
+        title: "Yercaud — Eastern Ghats Hill Retreat",
+        detail:
+          "Breathe in cool mountain air at Yercaud Lake, Lady's Seat viewpoint, and lush coffee plantations.",
+      },
+      {
+        day: "Day 5",
+        title: "Chennai Hub & Return to Pondicherry",
+        detail:
+          "Explore Marina Beach, Kapaleeshwarar Temple, and shopping hubs before returning to Pondicherry.",
+      },
+    ],
+    includes: [
+      "Private AC Cab / Tempo Traveller from Pondicherry",
+      "4 Nights hotel accommodation",
+      "Experienced local driver",
+    ],
+    excludes: [
+      "Toll, parking & monument entry fees",
+      "Meals not specified in plan",
+    ],
   },
   {
+    slug: "custom-group-tours",
     code: "CUSTOM GROUP",
     title: "Wedding, College & Corporate Bus Tours",
     duration: "Flexible Dates",
     route: "Pan-South India",
     originalPrice: "Custom",
     price: "Best Quote",
-    highlights: "12–17 seater Tempo Travellers & 35–50 seater luxury tourist buses.",
+    highlights:
+      "12–16 seater Tempo Travellers, 21 & 25 seater Mini Buses, and 35–50 seater luxury tourist buses.",
     image: "/images/hero-travel.jpg",
+    activities: ["College IV", "Weddings", "Corporate Offsite", "Pilgrimage"],
+    overview: [
+      "Tailored group transport and tour packages for colleges, corporate teams, temple pilgrimages, and wedding guest logistics across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Goa.",
+    ],
+    days: [
+      {
+        day: "Step 1",
+        title: "Share Headcount, Dates & Destinations",
+        detail:
+          "Tell us your group size (10 to 50+ guests) and preferred dates via our booking form or WhatsApp.",
+      },
+      {
+        day: "Step 2",
+        title: "Fleet Selection & Custom Itinerary",
+        detail:
+          "Choose from Tempo Travellers, 21/25-seater Mini Buses, or 35/50-seater AC/Non-AC luxury coaches with hotel options.",
+      },
+      {
+        day: "Step 3",
+        title: "Punctual Dispatch & 24/7 Support",
+        detail:
+          "Clean, inspected coaches arrive on time at your campus, office, or wedding venue in Pondicherry.",
+      },
+    ],
+    includes: [
+      "Dedicated Tempo Traveller or Luxury Tourist Bus",
+      "Experienced long-distance driver",
+      "24/7 dispatch & route coordination",
+    ],
+    excludes: [
+      "Toll, state border permit & parking fees",
+      "Calendar-day driver batta",
+    ],
   },
 ];
 

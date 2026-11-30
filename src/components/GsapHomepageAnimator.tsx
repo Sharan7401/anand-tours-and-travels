@@ -15,27 +15,24 @@ export default function GsapHomepageAnimator({
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Hero entrance
+      // Hero entrance (visible immediately, subtle motion)
       gsap.from(".hero-wordmark", {
-        y: 50,
-        scale: 0.96,
-        opacity: 0,
-        duration: 1.15,
+        y: 32,
+        scale: 0.98,
+        duration: 1.0,
         ease: "power3.out",
       });
 
       gsap.from(".hero-stagger", {
-        y: 30,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.15,
+        y: 22,
+        duration: 0.8,
+        stagger: 0.12,
         ease: "power3.out",
-        delay: 0.15,
       });
 
-      // Continuous subtle float on hero preview card
+      // Gentle float on hero preview card
       gsap.to(".hero-stagger:last-child", {
-        y: -8,
+        y: -7,
         duration: 2.6,
         repeat: -1,
         yoyo: true,
@@ -44,7 +41,7 @@ export default function GsapHomepageAnimator({
 
       // Scrub parallax on giant hero wordmark
       gsap.to(".hero-wordmark", {
-        yPercent: 25,
+        yPercent: 20,
         ease: "none",
         scrollTrigger: {
           trigger: "#home",
@@ -54,22 +51,9 @@ export default function GsapHomepageAnimator({
         },
       });
 
-      // About section reveal + opposing photo parallax
-      gsap.from(".about-reveal", {
-        y: 35,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".about-section",
-          start: "top 80%",
-          once: true,
-        },
-      });
-
+      // Opposing parallax on About photos (never hides opacity)
       gsap.to(".about-reveal:first-child", {
-        y: -20,
+        y: -18,
         ease: "none",
         scrollTrigger: {
           trigger: ".about-section",
@@ -80,7 +64,7 @@ export default function GsapHomepageAnimator({
       });
 
       gsap.to(".about-reveal:last-child", {
-        y: 22,
+        y: 18,
         ease: "none",
         scrollTrigger: {
           trigger: ".about-section",
@@ -90,32 +74,33 @@ export default function GsapHomepageAnimator({
         },
       });
 
-      // Stat cards stagger + count-up
+      // Stat cards subtle lift on scroll (immediateRender: false so never hidden!)
       gsap.from(".stat-card", {
-        y: 36,
-        scale: 0.96,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: "back.out(1.2)",
+        y: 24,
+        scale: 0.97,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: ".stats-grid",
-          start: "top 82%",
+          start: "top 88%",
           once: true,
         },
       });
 
+      // Animated count-up on stat numbers
       document.querySelectorAll<HTMLElement>("[data-count-target]").forEach((el) => {
         const target = Number(el.dataset.countTarget || "0");
         const suffix = el.dataset.countSuffix || "";
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.5,
+          duration: 1.4,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 85%",
+            start: "top 90%",
             once: true,
           },
           onUpdate: () => {
@@ -124,64 +109,65 @@ export default function GsapHomepageAnimator({
         });
       });
 
-      // Packages 2x2 stagger
+      // Packages 2x2 subtle motion (never opacity: 0)
       gsap.from(".package-card", {
-        y: 34,
-        scale: 0.97,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power3.out",
+        y: 24,
+        scale: 0.98,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: "#packages",
-          start: "top 75%",
+          start: "top 85%",
           once: true,
         },
       });
 
-      // Journey 6-card grid stagger
+      // Journey 6-card grid subtle motion
       gsap.from(".journey-card", {
-        y: 28,
-        scale: 0.97,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
+        y: 20,
+        duration: 0.55,
+        stagger: 0.06,
         ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: ".journey-grid",
-          start: "top 80%",
+          start: "top 88%",
           once: true,
         },
       });
 
-      // Soft blue split 01/02/03 cards slide in
+      // Why Choose Us 01/02/03 cards subtle slide
       gsap.from(".why-card", {
-        x: 44,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: "power3.out",
+        x: 28,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: ".why-section",
-          start: "top 78%",
+          start: "top 85%",
           once: true,
         },
       });
 
-      // Gallery 5-card fan-out + subtle scrub motion
+      // Gallery 5-card fan-out
       gsap.from(".gallery-card", {
-        scale: 0.85,
-        y: 32,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.09,
-        ease: "back.out(1.2)",
+        scale: 0.92,
+        y: 20,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power2.out",
+        immediateRender: false,
         scrollTrigger: {
           trigger: ".gallery-strip",
-          start: "top 82%",
+          start: "top 88%",
           once: true,
         },
       });
+
+      ScrollTrigger.refresh();
     }, rootRef);
 
     return () => ctx.revert();

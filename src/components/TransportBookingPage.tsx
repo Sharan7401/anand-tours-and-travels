@@ -117,11 +117,42 @@ export default function TransportBookingPage({
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [submitting, setSubmitting] = useState(false);
+  const [bookingReceipt, setBookingReceipt] = useState<{
+    bookingId: string;
+    whatsappUrl: string;
+    mailtoUrl: string;
+  } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hi Anand Tours & Travels! New ${mode === "bus" ? "Bus / Van" : "Cab"} Booking Request:\n• Trip: ${tripType}\n• From: ${from}\n• To: ${to}\n• Date: ${date || "Flexible"}\n• Vehicle: ${selectedVehicle}${customerName ? `\n• Name: ${customerName}` : ""}${customerPhone ? `\n• Phone: ${customerPhone}` : ""}`;
-    window.open(getWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          serviceType: mode === "bus" ? "Bus & Van" : "Cab Rental",
+          itemTitle: `${tripType} - ${selectedVehicle}`,
+          from,
+          to,
+          date,
+          vehicle: selectedVehicle,
+          name: customerName || "Website Guest",
+          phone: customerPhone || CONTACT.phoneDisplay,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        setBookingReceipt({
+          bookingId: data.bookingId,
+          whatsappUrl: data.whatsappUrl,
+          mailtoUrl: data.mailtoUrl,
+        });
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -308,11 +339,36 @@ export default function TransportBookingPage({
 
               <button
                 type="submit"
-                className="bg-anand-gradient h-[52px] w-full rounded-xl px-4 text-xs font-bold text-white shadow-md transition cursor-pointer"
+                disabled={submitting}
+                className="bg-anand-gradient h-[52px] w-full rounded-xl px-4 text-xs font-bold text-white shadow-md transition cursor-pointer disabled:opacity-60"
               >
-                {ctaButtonLabel}
+                {submitting ? "Booking..." : ctaButtonLabel}
               </button>
             </div>
+
+            {bookingReceipt && (
+              <div className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs font-semibold text-emerald-900">
+                  Booking Ref <span className="font-bold">{bookingReceipt.bookingId}</span> created!
+                </p>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={bookingReceipt.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white"
+                  >
+                    Confirm on WhatsApp
+                  </a>
+                  <a
+                    href={bookingReceipt.mailtoUrl}
+                    className="bg-anand-gradient rounded-lg px-3 py-1.5 text-[11px] font-bold text-white"
+                  >
+                    Send Email
+                  </a>
+                </div>
+              </div>
+            )}
 
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <input
