@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -31,7 +32,7 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#f4f6fb] text-[#0b1528] font-sans selection:bg-[#1a4fff] selection:text-white">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );
