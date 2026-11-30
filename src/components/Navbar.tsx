@@ -19,12 +19,17 @@ export default function Navbar() {
   return (
     <header className="absolute top-5 left-0 right-0 z-50 px-4 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        {/* Left Brand Wordmark */}
+        {/* Left Brand Logo + Wordmark */}
         <Link
           href="/"
-          className="font-display text-base sm:text-lg font-bold tracking-tight text-white drop-shadow-sm"
+          className="flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-tight text-white drop-shadow-sm"
         >
-          {CONTACT.shortName}
+          <img
+            src="/images/old-site/logo.png"
+            alt="Anand Travels Logo"
+            className="h-8 w-auto rounded-md bg-white/90 p-0.5 object-contain"
+          />
+          <span>{CONTACT.shortName}</span>
         </Link>
 
         {/* Center Frosted Glass Pill Nav */}

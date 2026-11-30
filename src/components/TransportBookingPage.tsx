@@ -130,9 +130,11 @@ export default function TransportBookingPage({
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-3.5">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#061326] text-xs font-extrabold text-[#facc15]">
-              AT
-            </span>
+            <img
+              src="/images/old-site/logo.png"
+              alt="Anand Tours and Travels Logo"
+              className="h-9 w-auto object-contain"
+            />
             <span className="font-display text-base font-bold text-[#0b1528]">
               Anand Travels
             </span>
@@ -450,18 +452,18 @@ export default function TransportBookingPage({
             <p className="mt-1 text-sm text-slate-600">{fleetSubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {vehicles.map((v) => (
               <div
                 key={v.id}
                 className="rounded-2xl bg-[#f4f6fb] p-3.5 border border-slate-200/70 flex flex-col justify-between hover:shadow-lg transition"
               >
                 <div>
-                  <div className="h-40 w-full overflow-hidden rounded-xl">
+                  <div className="h-44 w-full overflow-hidden rounded-xl bg-white flex items-center justify-center p-2">
                     <img
                       src={v.image}
                       alt={v.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="mt-3">
