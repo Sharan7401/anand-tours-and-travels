@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   BadgeIndianRupee,
   Calendar,
   Car,
+  ChevronLeft,
+  ChevronRight,
   Headphones,
   HelpCircle,
   Mail,
@@ -19,6 +20,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import {
   CONTACT,
   DESTINATIONS,
@@ -114,6 +116,8 @@ export default function TransportBookingPage({
   const [to, setTo] = useState(mode === "bus" ? "Kodaikanal / Munnar" : "Chennai Airport");
   const [date, setDate] = useState("");
   const [selectedVehicle, setSelectedVehicle] = useState(vehicles[0]?.name || "");
+  const [activeCutoutIdx, setActiveCutoutIdx] = useState(0);
+  const stripRef = useRef<HTMLDivElement>(null);
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -155,71 +159,21 @@ export default function TransportBookingPage({
     }
   };
 
+  const activeCutout = vehicles[activeCutoutIdx] || vehicles[0];
+
+  const scrollStrip = (dir: -1 | 1) => {
+    if (stripRef.current) {
+      stripRef.current.scrollBy({ left: dir * 280, behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#f4f6fb] text-[#0b1528]">
-      {/* Top White Header (Image 2 style) */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-3.5">
-          <Link href="/" className="flex items-center">
-            <img
-              src="/images/old-site/logo.png"
-              alt="Anand Tours and Travels"
-              className="h-9 sm:h-10 w-auto object-contain"
-            />
-          </Link>
+    <div className="min-h-screen bg-[#eef1f6] text-[#0b1528]">
+      {/* Consistent Glassmorphic Navbar across all pages */}
+      <Navbar />
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
-            <Link href="/" className="hover:text-[#1a4fff] transition">
-              Home
-            </Link>
-            <Link
-              href="/cabs"
-              className={
-                mode === "cabs"
-                  ? "text-[#1a4fff]"
-                  : "hover:text-[#1a4fff] transition"
-              }
-            >
-              Cab Rental
-            </Link>
-            <Link
-              href="/bus"
-              className={
-                mode === "bus"
-                  ? "text-[#1a4fff]"
-                  : "hover:text-[#1a4fff] transition"
-              }
-            >
-              Bus &amp; Van Rental
-            </Link>
-            <Link href="/#packages" className="hover:text-[#1a4fff] transition">
-              Tour Packages
-            </Link>
-            <a href="#contact" className="hover:text-[#1a4fff] transition">
-              Contact
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <a
-              href={`tel:+${CONTACT.phoneRaw}`}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b1528]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#1a4fff]" />
-              {CONTACT.phoneDisplay}
-            </a>
-            <a
-              href="#booking-form"
-              className="bg-anand-gradient rounded-full px-5 py-2 text-xs font-bold text-white shadow-md transition"
-            >
-              {ctaButtonLabel}
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Hero with Inline Booking Widget (exact Image 2 structure) */}
-      <section className="relative bg-[#061326] text-white pt-12 pb-16 sm:pt-16 sm:pb-20 overflow-hidden">
+      {/* Hero with Inline Booking Widget */}
+      <section className="relative bg-[#061326] text-white pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-45"
           style={{
@@ -492,72 +446,122 @@ export default function TransportBookingPage({
         </div>
       </section>
 
-      {/* Choose from the Best Fleet Grid (Image 2) */}
+      {/* Interactive Scrollable Cutout Fleet Selector */}
       <section className="py-14 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1a4fff]">
-              Our Featured Fleet
-            </p>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#0b1528]">
-              {fleetTitle}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">{fleetSubtitle}</p>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1a4fff]">
+                Interactive Fleet Showcase
+              </p>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#0b1528]">
+                {fleetTitle}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">{fleetSubtitle}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Scroll fleet left"
+                onClick={() => scrollStrip(-1)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef1f6] text-[#0b1528] hover:bg-[#1a4fff] hover:text-white transition cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll fleet right"
+                onClick={() => scrollStrip(1)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef1f6] text-[#0b1528] hover:bg-[#1a4fff] hover:text-white transition cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {vehicles.map((v) => (
-              <div
-                key={v.id}
-                className="rounded-2xl bg-[#f4f6fb] p-3.5 border border-slate-200/70 flex flex-col justify-between hover:shadow-lg transition"
-              >
-                <div>
-                  <div className="h-44 w-full overflow-hidden rounded-xl bg-white flex items-center justify-center p-2">
+          {/* Big Featured Cutout Stage */}
+          {activeCutout && (
+            <div className="mb-8 rounded-3xl bg-gradient-to-br from-[#eef1f6] via-white to-[#dce9ff]/60 p-6 sm:p-8 border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-6 flex items-center justify-center rounded-2xl bg-white p-6 shadow-inner">
+                <img
+                  src={activeCutout.image}
+                  alt={activeCutout.name}
+                  className="h-56 sm:h-64 w-full object-contain mix-blend-multiply transition duration-500"
+                />
+              </div>
+              <div className="lg:col-span-6">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#1a4fff]/10 px-3 py-1 text-[11px] font-bold text-[#1a4fff]">
+                  <Star className="h-3 w-3 fill-current" />
+                  {activeCutout.rating} Rated • Selected Vehicle
+                </span>
+                <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#0b1528]">
+                  {activeCutout.name}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-[#ff4d00]">
+                  {activeCutout.seats} • {activeCutout.luggage}
+                </p>
+                <p className="mt-2 text-sm text-slate-600">{activeCutout.rate}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {activeCutout.features.map((f) => (
+                    <span
+                      key={f}
+                      className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 border border-slate-200"
+                    >
+                      {f}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href="#booking-form"
+                    onClick={() => setSelectedVehicle(activeCutout.name)}
+                    className="bg-anand-gradient inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold text-white shadow-md transition"
+                  >
+                    <span>Book {activeCutout.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Horizontal Scrollable Cutout Strip */}
+          <div
+            ref={stripRef}
+            className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"
+          >
+            {vehicles.map((v, idx) => {
+              const isSelected = idx === activeCutoutIdx;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveCutoutIdx(idx);
+                    setSelectedVehicle(v.name);
+                  }}
+                  className={`snap-start shrink-0 w-64 rounded-2xl p-4 text-left transition cursor-pointer border ${
+                    isSelected
+                      ? "bg-[#eef1f6] border-[#1a4fff] shadow-lg"
+                      : "bg-[#f8fafc] border-slate-200/70 hover:bg-white hover:shadow-md"
+                  }`}
+                >
+                  <div className="h-32 w-full rounded-xl bg-white flex items-center justify-center p-2 mb-3">
                     <img
                       src={v.image}
                       alt={v.name}
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <div className="mt-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-bold text-[#0b1528]">
-                        {v.name}
-                      </h3>
-                      <span className="flex items-center gap-0.5 text-[11px] font-bold text-amber-500">
-                        <Star className="h-3 w-3 fill-current" />
-                        {v.rating}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs font-semibold text-[#1a4fff]">
-                      {v.seats} • {v.luggage}
-                    </p>
-                    <p className="mt-1 text-[11px] text-slate-500">{v.rate}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {v.features.map((f) => (
-                        <span
-                          key={f}
-                          className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-slate-600 border border-slate-200/70"
-                        >
-                          {f}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href={getWhatsAppUrl(
-                    `Hi Anand Tours & Travels, I want to book ${v.name}. Please share availability.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-anand-gradient mt-4 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-white shadow-sm transition"
-                >
-                  Book Now <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            ))}
+                  <p className="font-display text-sm font-bold text-[#0b1528] truncate">
+                    {v.name}
+                  </p>
+                  <p className="text-[11px] font-semibold text-[#1a4fff] mt-0.5">
+                    {v.seats} • {v.luggage}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

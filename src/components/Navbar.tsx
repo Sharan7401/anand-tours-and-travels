@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Cabs", href: "/cabs" },
   { label: "Bus", href: "/bus" },
-  { label: "Packages", href: "/#packages" },
+  { label: "Packages", href: "/packages" },
   { label: "Contact", href: "/#contact" },
 ];
 
