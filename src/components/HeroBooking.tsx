@@ -16,12 +16,12 @@ export default function HeroBooking() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#2c7be5]/55 via-[#18488f]/35 to-[#061326]/85" />
 
-      {/* Giant Edge-to-Edge Translucent Display Wordmark (Screenshot signature) */}
+      {/* Giant Edge-to-Edge Translucent Display Wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none relative z-10 w-full overflow-hidden pt-4 sm:pt-2"
+        className="hero-wordmark pointer-events-none select-none relative z-10 w-full overflow-hidden pt-4 sm:pt-2"
       >
-        <p className="font-display text-[21vw] sm:text-[18.5vw] lg:text-[215px] font-extrabold leading-[0.82] tracking-tighter text-white/80 text-center mix-blend-overlay">
+        <p className="font-display text-[21vw] sm:text-[18.5vw] lg:text-[215px] font-bold leading-[0.82] tracking-tighter text-white/80 text-center mix-blend-overlay">
           Anand
         </p>
       </div>
@@ -30,8 +30,8 @@ export default function HeroBooking() {
       <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12 mt-auto pt-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           {/* Left Headline + Pill CTA */}
-          <div className="max-w-lg text-white">
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[38px] font-semibold leading-[1.15] tracking-tight">
+          <div className="hero-stagger max-w-lg text-white">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[38px] font-medium leading-[1.16] tracking-tight">
               Tailored journeys for travelers who want more than a standard trip.
             </h1>
             <a
@@ -45,14 +45,14 @@ export default function HeroBooking() {
             </a>
           </div>
 
-          {/* Right Floating White Preview Card (exact screenshot style) */}
+          {/* Right Floating White Preview Card */}
           <a
             href={getWhatsAppUrl(
               "Hi Anand Tours & Travels, I'd like to plan my next trip from Pondicherry."
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="group w-full max-w-[235px] rounded-2xl bg-white p-2.5 text-[#0b1528] shadow-2xl transition hover:-translate-y-1"
+            className="hero-stagger group w-full max-w-[235px] rounded-2xl bg-white p-2.5 text-[#0b1528] shadow-2xl transition hover:-translate-y-1"
           >
             <div className="px-1.5 pt-1 pb-2 text-center">
               <p className="text-[11px] font-bold text-[#0b1528]">

@@ -13,6 +13,7 @@ import {
 import Navbar from "@/components/Navbar";
 import HeroBooking from "@/components/HeroBooking";
 import DestinationShowcase from "@/components/DestinationShowcase";
+import GsapHomepageAnimator from "@/components/GsapHomepageAnimator";
 import {
   ServicesAccordion,
   TestimonialsSection,
@@ -52,6 +53,7 @@ const GALLERY_IMAGES = [
 
 export default function HomePage() {
   return (
+    <GsapHomepageAnimator>
     <div className="min-h-screen bg-[#eef1f6] text-[#0b1528]">
       <Navbar />
 
@@ -60,11 +62,11 @@ export default function HomePage() {
         <HeroBooking />
 
         {/* 2. About Editorial + 3 Stat Cards (Screenshot Section 2) */}
-        <section className="py-16 sm:py-24 bg-[#eef1f6]">
+        <section className="about-section py-16 sm:py-24 bg-[#eef1f6]">
           <div className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Square-Rounded Photo */}
-              <div className="lg:col-span-3">
+              <div className="about-reveal lg:col-span-3">
                 <div className="overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm">
                   <img
                     src="/images/pondicherry-promenade.jpg"
@@ -75,7 +77,7 @@ export default function HomePage() {
               </div>
 
               {/* Center Editorial Paragraph + Read Our Story */}
-              <div className="lg:col-span-6 lg:px-4">
+              <div className="about-reveal lg:col-span-6 lg:px-4">
                 <p className="font-display text-lg sm:text-xl font-medium leading-relaxed text-[#0b1528]">
                   Anand Tours creates personalized travel experiences for clients
                   who value thoughtful{" "}
@@ -97,7 +99,7 @@ export default function HomePage() {
               </div>
 
               {/* Right Staggered Lower Photo */}
-              <div className="lg:col-span-3 lg:mt-16">
+              <div className="about-reveal lg:col-span-3 lg:mt-16">
                 <div className="overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm">
                   <img
                     src="/images/kerala-munnar.jpg"
@@ -109,15 +111,19 @@ export default function HomePage() {
             </div>
 
             {/* 3-Card Stat Row (White | Electric Blue | White) */}
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="rounded-2xl bg-white p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between min-h-[155px]">
+            <div className="stats-grid mt-14 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="stat-card rounded-2xl bg-white p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between min-h-[155px]">
                 <div className="flex justify-end">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0b1528] text-white">
                     <ShieldCheck className="h-3.5 w-3.5" />
                   </span>
                 </div>
                 <div>
-                  <p className="font-display text-4xl font-semibold tracking-tight text-[#0b1528]">
+                  <p
+                    data-count-target="15"
+                    data-count-suffix="K+"
+                    className="font-display text-4xl font-semibold tracking-tight text-[#0b1528]"
+                  >
                     15K+
                   </p>
                   <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
@@ -126,14 +132,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#1a4fff] p-6 text-white shadow-lg shadow-[#1a4fff]/20 flex flex-col justify-between min-h-[155px]">
+              <div className="stat-card rounded-2xl bg-[#1a4fff] p-6 text-white shadow-lg shadow-[#1a4fff]/20 flex flex-col justify-between min-h-[155px]">
                 <div className="flex justify-end">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[#1a4fff]">
                     <Compass className="h-3.5 w-3.5" />
                   </span>
                 </div>
                 <div>
-                  <p className="font-display text-4xl font-semibold tracking-tight">
+                  <p
+                    data-count-target="25"
+                    data-count-suffix="+"
+                    className="font-display text-4xl font-semibold tracking-tight"
+                  >
                     25+
                   </p>
                   <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-widest text-white/75">
@@ -142,14 +152,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between min-h-[155px]">
+              <div className="stat-card rounded-2xl bg-white p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between min-h-[155px]">
                 <div className="flex justify-end">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0b1528] text-white">
                     <Grid className="h-3.5 w-3.5" />
                   </span>
                 </div>
                 <div>
-                  <p className="font-display text-4xl font-semibold tracking-tight text-[#0b1528]">
+                  <p
+                    data-count-target="50"
+                    data-count-suffix="+"
+                    className="font-display text-4xl font-semibold tracking-tight text-[#0b1528]"
+                  >
                     50+
                   </p>
                   <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
@@ -194,7 +208,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl bg-[#0c1d38] p-3.5 border border-white/10 flex flex-col sm:flex-row gap-4 items-stretch transition hover:border-[#1a4fff]/60"
+                  className="package-card group rounded-2xl bg-[#0c1d38] p-3.5 border border-white/10 flex flex-col sm:flex-row gap-4 items-stretch transition hover:border-[#1a4fff]/60"
                 >
                   <div className="h-44 sm:h-auto sm:w-44 shrink-0 overflow-hidden rounded-xl">
                     <img
@@ -262,7 +276,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="journey-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {JOURNEY_TYPES.map((j) => (
                 <a
                   key={j.title}
@@ -271,7 +285,7 @@ export default function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl bg-white p-4 shadow-xs border border-slate-200/60 flex flex-col justify-between transition hover:shadow-lg"
+                  className="journey-card group rounded-2xl bg-white p-4 shadow-xs border border-slate-200/60 flex flex-col justify-between transition hover:shadow-lg"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="rounded-full bg-[#eef1f6] px-2.5 py-1 text-[10px] font-medium text-slate-600">
@@ -298,7 +312,7 @@ export default function HomePage() {
         </section>
 
         {/* 7. Soft Sky-Blue Gradient Split (Screenshot Section 7) */}
-        <section className="py-10 bg-[#eef1f6]">
+        <section className="why-section py-10 bg-[#eef1f6]">
           <div className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
             <div className="rounded-3xl bg-gradient-to-br from-[#9cc8fa] via-[#cde3ff] to-[#e5f0ff] p-6 sm:p-10 lg:p-12 shadow-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -324,7 +338,7 @@ export default function HomePage() {
                   {WHY_CARDS.map((card) => (
                     <div
                       key={card.num}
-                      className="rounded-2xl bg-white p-5 shadow-xs flex flex-col justify-between"
+                      className="why-card rounded-2xl bg-white p-5 shadow-xs flex flex-col justify-between"
                     >
                       <div className="flex items-center justify-between mb-3">
                         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1a4fff] text-[10px] font-bold text-white">
@@ -358,14 +372,14 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <div className="gallery-strip flex items-center justify-center gap-3 sm:gap-4">
               {GALLERY_IMAGES.map((img, i) => {
                 const isCenter = i === 2;
                 const isMid = i === 1 || i === 3;
                 return (
                   <div
                     key={i}
-                    className={`relative overflow-hidden rounded-2xl transition ${
+                    className={`gallery-card relative overflow-hidden rounded-2xl transition ${
                       isCenter
                         ? "h-56 sm:h-64 w-52 sm:w-60 shrink-0 ring-4 ring-white shadow-2xl z-10"
                         : isMid
@@ -454,5 +468,6 @@ export default function HomePage() {
         <span className="hidden sm:inline">WhatsApp</span>
       </a>
     </div>
+    </GsapHomepageAnimator>
   );
 }

@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { CONTACT, getWhatsAppUrl } from "@/data/anandData";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Destination", href: "#destinations" },
-  { label: "Package", href: "#packages" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Cabs", href: "/cabs" },
+  { label: "Bus", href: "/bus" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -18,23 +20,23 @@ export default function Navbar() {
     <header className="absolute top-5 left-0 right-0 z-50 px-4 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         {/* Left Brand Wordmark */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="font-display text-base sm:text-lg font-bold tracking-tight text-white drop-shadow-sm"
         >
           {CONTACT.shortName}
-        </a>
+        </Link>
 
-        {/* Center Frosted Glass Pill Nav (matches screenshot) */}
-        <nav className="hidden md:flex items-center gap-2">
+        {/* Center Frosted Glass Pill Nav */}
+        <nav className="hidden md:flex items-center gap-1.5">
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="rounded-full bg-white/20 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md border border-white/25 transition hover:bg-white/35"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -42,7 +44,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={getWhatsAppUrl(
-              "Hi Anand Tours & Travels, I would like to book a cab / tour package."
+              "Hi Anand Tours & Travels, I would like to book a cab / bus / tour package."
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -70,14 +72,14 @@ export default function Navbar() {
         <div className="mt-3 rounded-2xl bg-[#061326]/95 p-4 text-white backdrop-blur-xl border border-white/15 shadow-2xl md:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
